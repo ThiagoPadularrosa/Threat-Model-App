@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD033-->
 # STRIDE Threat Modeling: SecureTask
 
-Analyzing each element of the app using the famous methodology **STRIDE** and where of the six threats apply. Each one will have their own mitigation and rank depending on their own risk.
+> Analysis of each element of the app using the famous methodology **STRIDE** and where of the six threats apply. Each one will have their own mitigation and rank depending on their own risk.
 
 ## Table with Threats and Mitigations
 
@@ -9,7 +9,7 @@ Analyzing each element of the app using the famous methodology **STRIDE** and wh
 | :--- | :--- | :--- | :--- |
 | User of web app | Session token stolen<br />and replayed | S | HttpOnly, Secure<br/>cookies; MFA for<br/>sensitive actions |
 | Administrator | Session token stolen<br />or credential phishing | S | Hardware MFA (FIDO2) &<br /> Privileged Access<br /> Workstations (PAWs) |
-| API | User changes invoice<br />ID to read another<br />account's invoice | I, E | Object-level<br />authorization on every<br />lookup |
+| API | User changes invoice<br />ID to read another<br />account's invoice | I | Object-level<br />authorization on every<br />lookup |
 | API | User negates an<br />administrative<br />action | R | Least privilege,<br />Role-Based Access<br />Control (RBAC) |
 | API | Normal user calls<br />admin endpoints | E | Server-side role<br />check; deny by<br />default |
 | API | Normal User obtain<br />admin privileges | E | Server-side role<br />checks, Least<br />privilege |
