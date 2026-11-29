@@ -1,0 +1,106 @@
+[
+  {
+    "timestamp": "2026-11-07T12:25:00Z",
+    "event_category": "identity_and_access",
+    "event_action": "privileged_account_takeover_chain",
+    "log_level": "CRITICAL",
+    "actor": {
+      "user_id": "user_001",
+      "username": "g.soe@company.com",
+      "role": "Global_Administrator",
+      "is_privileged": true
+    },
+    "network": {
+      "source_ip": "181.46.120.15",
+      "geo": {
+        "country": "RO",
+        "city": "Bucharest"
+      }
+    },
+    "device": {
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/128.0.0",
+      "device_id": "unrecognized-device-994",
+      "is_managed": false
+    },
+    "authentication": {
+      "auth_method": "session_cookie_replay",
+      "mfa_verification": false,
+      "mfa_bypass_reason": "stolen_session_token",
+      "previous_login_geo": "Buenos Aires, AR",
+      "impossible_travel_detected": true
+    },
+    "post_compromise_actions": [
+      {
+        "step": 1,
+        "timestamp": "2026-11-13T15:30:00Z",
+        "action": "mfa_device_enrolled",
+        "details": "Added new TOTP authenticator app 'Attacker-Phone'"
+      },
+      {
+        "step": 2,
+        "timestamp": "2026-11-13T19:12:00Z",
+        "action": "api_key_created",
+        "target_resource": "production-billing-db",
+        "permissions_granted": ["read_all", "write_all", "export_data"]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-13T14:10:00Z",
+    "log_level": "ERROR",
+    "event_category": "api_access",
+    "event_action": "insecure_direct_object_reference",
+    "http_request": {
+      "method": "GET",
+      "endpoint": "/api/v1/invoices/00080",
+      "status_code": 200,
+      "response_size_bytes": 1420
+    },
+    "actor": {
+      "authenticated_user_id": "user_002",
+      "source_ip": "190.16.120.45",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+      "role": "standard_user",      
+      "is_privileged": false
+    },
+    "target_resource": {
+      "resource_type": "invoice",
+      "requested_resource_id": "00080",
+      "resource_owner_id": "user_003"
+    },
+    "authorization_check": {
+      "is_authenticated": true,
+      "ownership_verified": false,
+      "decision": "allowed"
+    }
+  },
+  {
+    "timestamp": "2026-11-26T19:10:00Z",
+    "log_level": "WARN",
+    "service": "fictional-securetask-api",
+    "event_category": "high_resource_consumption",
+    "event_action": "unrestricted_resource_consumption",
+    "http_request": {
+      "method": "GET",
+      "endpoint": "/api/v1/reports/export",
+      "query_params": {
+        "limit": 500000,
+        "include_nested_history": true
+      },
+      "client_ip": "190.16.120.45",
+      "user_id": "user_004"
+    },
+    "metrics": {
+      "response_status": 200,
+      "response_time_ms": 14820,
+      "payload_size_bytes": 157286400,
+      "memory_allocated_mb": 1024,
+      "requests_last_minute": 450
+    },
+    "security_context": {
+      "threat_category": "OWASP_API4_2023_Unrestricted_Resource_Consumption",
+      "rate_limit_enforced": false,
+      "pagination_cap_enforced": false
+    }
+  }
+]
