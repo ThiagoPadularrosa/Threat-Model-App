@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD033-->
 # STRIDE Threat Modeling: SecureTask
 
-> Analysis of each element of the app using the famous methodology **STRIDE** and where of the six threats apply. Each one will have their own mitigation and rank depending on their own risk.
+> Analysis of each element of the app using the famous methodology **STRIDE** and applying the exact specification for all of them. Aditionally, each one will have their own mitigation and rank (in the RAM file) depending on their own risk.
 
 ## Table with Threats and Mitigations
 

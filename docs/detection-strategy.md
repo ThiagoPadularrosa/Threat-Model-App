@@ -1,6 +1,6 @@
 # Detection Strategies
 
-> Here you can find all the detailed strategies for the risks that can have the most impact and probability to happen In the app where, each one Is explained how it works and the necessary details to be able to detect them.
+> Here you can find all the detailed strategies for the risks that can have the most impact and probability to happen in the app; where in each one i cover form the **STRIDE** especification to the alert to trigger when a certain conditions are meet.
 
 ## Risks
 
