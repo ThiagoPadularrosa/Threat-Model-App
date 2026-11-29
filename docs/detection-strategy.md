@@ -6,7 +6,7 @@
 
 ### Risk 1 - Privileged Account Takeover (ATO)
 
-**STRIDE:** Authentication
+**STRIDE:** Spoofing (S-Authentication)
 
 **Scenario:** A normal user takes over a privileged account token session or use of credentials obtained through phishing and through a non habitual environment.
 
@@ -23,13 +23,13 @@
 
 `admin_session_context_mismatch_total`
 
-**Detection:** An unusual acumulated count of sessions of administrator account changing the IP address or `User-Agent` being actives, or a lot of login results being administratives success from different locations/devices never seen before in a short interval.
+**Detection:** Monitor successful administrator authentications and active sessions for unusual changes in `IP addresses`, `User-Agents`, devices, and geographic locations. Relate these indicators with impossible travel, session cookie replay, unexpected MFA device enrollment, and API key creation following suspicious authentication events.
 
-**Possible Alert:** Multiple alerts (specifically more than 2) showing successful admin logins (or active session changes) coming from different locations/devices within 10 minutes.
+**Possible Alert:** Trigger an alert when more than 2 successful administrator authentications or sessions changes from previously unseen locations or devices happen within 10 minutes, especially when accompanied by impossible travel or other suspicious post-authentication activities.
 
 ### Risk 2 - IDOR (Insecure Direct Object Reference)
 
-**STRIDE:** Confidentiality
+**STRIDE:** Information Disclosure(I-Confidentiality)
 
 **Scenario:** User change the `Invoice_id` in the URL or API request to read another user's account `Invoice_id`.
 
@@ -46,13 +46,13 @@
 
 `unauthorized_resource_access_attempts_total`
 
-**Detection:** A single User generating multiple Authorization results such as `403 Forbidden` or `200 OK` at the hour of trying to access a resource that it's not available for him or when requesting access to a different object IDs In a short period of time.
+**Detection:** Monitor authorization checks including resources that do not belong to the authenticated user. Link the authenticated user ID, resource owner ID, requested resource ID, authorization decision, and HTTP response status. Prioritizing successful response (`200 OK`) when the ownership verification fails, while also monitoring the repeated denied requests (`403 Forbidden`) for possible resource enumeration attemps.
 
-**Possible Alert:** More than 5 requests of a single `user_id` trying to access to a different object IDs in a short timeframe (within 2 minutes).
+**Possible Alert:** Trigger a high-priority alert when a request returns `200 OK` endpoint failed ownership verification. Besides, trigger an alert when a single user generates more than 5 consecutive denied access attempts including different resource IDs within 2 minutes.
 
 ### Risk 3 - Unrestricted Resource Consumption
 
-**STRIDE:** Availability
+**STRIDE:** Denial of Service (D-Availability)
 
 **Scenario:** A single user or IP address floods a resource-intensive endpoint with excessive requests, degrading system performance
 
@@ -64,11 +64,19 @@
 * HTTP Responses (`429 Too Many Requests`)
 * HTTP Method
 * Request & Response Sizes (`Content-Length` headers)
+* Response time
+* Resource consumption (CPU and memory usage)
+* Request rate within a defined time window
+* Rate-limit enforcement result
 
 **Metric:**
 
 `http_requests_exceeded_total` or `http_rate_limit_exceeded_total`
 
-**Detection:** A single IP address exceeding the total established rate limit for the http requests `429 Too Many Requests` responses that are triggered by the same `user_id` or like i said an IP address, slowing down the system performance within 1 minute.
+**Detection:** Monitor request rates per IP address and authenticated user,, `HTTP 429 Too Many Requests` responses, response times, payload sizes, and resource consumption (CPU and memory). Associate these indicators to identify excessive requests or resource-intensive operations that may deteriorate the web app performance.
 
-**Possible Alert:** More than 95 requests per minute from a single IP address to the same endpoint, or more than 20 `429 Too Many Requests` responses triggered from the same `user_id` or IP within 1 minute.
+**Possible Alert:** Trigger an alert when a single IP address generates more than 05 requests per minute to the same endpoint, or when a user or IP generates more than 20 `HTTP 429 Too Many Requests` responses within 1 minute. As well, trigger an alert when a high sustained consumption or response time demonstrate potential resource exhaustion.
+
+## Threshold Considerations
+
+The numerical thresholds defined here in this document are illustrative examples for the fictional web application. In a real environment, these values would need to be adjusted and changed according to normal application behavior, traffic patterns, and operational requirements.
