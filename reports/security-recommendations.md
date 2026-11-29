@@ -15,7 +15,8 @@
 * Multi-Factor Authentication (MFA): Require `MFA` for privileged accounts, especially when authenticating from unfamiliar devices.
 * Session Management: Implement secure session expiration, token rotation, and session invalidation after suspicious activity.
 * Anomaly Detection: Monitor unusual login locations, device changes, impossible travel, and unexpected administrative actions.
-Expected outcome: Reduce the likelihood of unauthorized administrative access and limit the impact of compromised sessions.
+  
+**Expected outcome:** Reduce the likelihood of unauthorized administrative access and limit the impact of compromised sessions.
 
 ### Recommendation 2 - Protect user invoice
 
@@ -29,6 +30,8 @@ Expected outcome: Reduce the likelihood of unauthorized administrative access an
 * Scope Queries to the Current User: Filter database lookups through the authenticated user's session or allowed dataset rather than querying all records by a raw ID.
 * Derive identity from the session: Read `user_id` or account context from the authenticated server session rather than trusting parameters in URLs, query strings, or request bodies.
 
+**Expected outcome:** Reduce the likelihood of unauthorized access to other user's account `Invoice_id` changing it in the ULR or API request.
+
 ### Recommendation 3 - Prevent Resource Exhaustion
 
 **Related risk:** Unrestricted Resource Consumption (API4:2023)
@@ -41,3 +44,5 @@ Expected outcome: Reduce the likelihood of unauthorized administrative access an
 * Hard size caps: Enforce maximum limits on string lengths, array sizes, file upload sizes, and allowed file types on the server.
 * Timeouts and concurrency caps: Set execution timeouts, queue limits, and worker or concurrency ceilings so stuck or slow requests do not exhaust threads or memory.
 * Infrastructure and container limits: Configure CPU, memory, process, file-descriptor, and restart limits in containers, serverless functions, or OS settings (ulimits).
+
+**Expected outcome:** Reduce the likelihood of an attacker overloading an endpoint with excessive requests decreasing the overall performance of the application.
