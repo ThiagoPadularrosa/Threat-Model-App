@@ -25,13 +25,13 @@
 
 **Detection:** Monitor successful administrator authentications and active sessions for unusual changes in `IP addresses`, `User-Agents`, devices, and geographic locations. Relate these indicators with impossible travel, session cookie replay, unexpected MFA device enrollment, and API key creation following suspicious authentication events.
 
-**Possible Alert:** Trigger an alert when more than 2 successful administrator authentications or sessions changes from previously unseen locations or devices happen within 10 minutes, especially when accompanied by impossible travel or other suspicious post-authentication activities.
+**Possible Alert:** Trigger an alert when more than 2 successful administrator authentications or session changes from previously unseen locations or devices happen within 10 minutes, especially when accompanied by impossible travel or other suspicious post-authentication activities.
 
 ### Risk 2 - IDOR (Insecure Direct Object Reference)
 
 **STRIDE:** Information Disclosure(I-Confidentiality)
 
-**Scenario:** User change the `Invoice_id` in the URL or API request to read another user's account `Invoice_id`.
+**Scenario:** A user changes the `Invoice_id` in the URL or API request to read another user's account `Invoice_id`.
 
 **What things to register in the logs:**
 
@@ -46,7 +46,7 @@
 
 `unauthorized_resource_access_attempts_total`
 
-**Detection:** Monitor authorization checks including resources that do not belong to the authenticated user. Link the authenticated user ID, resource owner ID, requested resource ID, authorization decision, and HTTP response status. Prioritizing successful response (`200 OK`) when the ownership verification fails, while also monitoring the repeated denied requests (`403 Forbidden`) for possible resource enumeration attemps.
+**Detection:** Monitor authorization checks including resources that do not belong to the authenticated user. Link the authenticated user ID, resource owner ID, requested resource ID, authorization decision, and HTTP response status. Prioritize successful responses (`200 OK`) when the ownership verification fails, while also monitoring the repeated denied requests (`403 Forbidden`) for possible resource enumeration attempts.
 
 **Possible Alert:** Trigger a high-priority alert when a request returns `200 OK` endpoint failed ownership verification. Besides, trigger an alert when a single user generates more than 5 consecutive denied access attempts including different resource IDs within 2 minutes.
 
@@ -56,7 +56,7 @@
 
 **Scenario:** A single user or IP address floods a resource-intensive endpoint with excessive requests, degrading system performance
 
-**What things to register In the logs:**
+**What things to register in the logs:**
 
 * Timestamp (UTC)
 * IP address
@@ -73,9 +73,9 @@
 
 `http_requests_exceeded_total` or `http_rate_limit_exceeded_total`
 
-**Detection:** Monitor request rates per IP address and authenticated user,, `HTTP 429 Too Many Requests` responses, response times, payload sizes, and resource consumption (CPU and memory). Associate these indicators to identify excessive requests or resource-intensive operations that may deteriorate the web app performance.
+**Detection:** Monitor request rates per IP address and authenticated user, `HTTP 429 Too Many Requests` responses, response times, payload sizes, and resource consumption (CPU and memory). Correlate these indicators to identify excessive requests or resource-intensive operations that may deteriorate the web app performance.
 
-**Possible Alert:** Trigger an alert when a single IP address generates more than 05 requests per minute to the same endpoint, or when a user or IP generates more than 20 `HTTP 429 Too Many Requests` responses within 1 minute. As well, trigger an alert when a high sustained consumption or response time demonstrate potential resource exhaustion.
+**Possible Alert:** Trigger an alert when a single IP address generates more than 95 requests per minute to the same endpoint, or when a user or IP generates more than 20 `HTTP 429 Too Many Requests` responses within 1 minute. Furthermore, trigger an alert when a high sustained consumption or response time demonstrate potential resource exhaustion.
 
 ## Threshold Considerations
 
