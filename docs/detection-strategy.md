@@ -44,7 +44,7 @@
 
 **Metric:**
 
-`unauthorized_resource_access_attemps_total`
+`unauthorized_resource_access_attempts_total`
 
 **Detection:** A single User generating multiple Authorization results such as `403 Forbidden` or `200 OK` at the hour of trying to access a resource that it's not available for him or when requesting access to a different object IDs In a short period of time.
 
