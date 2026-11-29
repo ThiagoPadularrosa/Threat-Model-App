@@ -1,6 +1,6 @@
 # Architecture and Components of SecureTask
 
-Here In this document where we can see how it's structure the app and his principal components with the important assets that needs the most security focused.
+> In this document, we can see the structure of the app alog with its principal components, functionalities and assets that need the most attention for security purposes. Furthermore, the app's architecture is well documented, covering everything from the frontend to the logs.
 
 ## Architecture
 
