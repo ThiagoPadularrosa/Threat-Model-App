@@ -11,9 +11,9 @@
 * Storage: Fictional database.
 * Logs: register of security events.
 
-## Components And Assets
+## Components and Assets
 
-**Components and Functionalities**:
+**Components and Functionalities:**
 
 | Components        |  Functionalities                           |
 | :---------:       | :---------------:                          |
@@ -33,3 +33,33 @@
 * Server logic
 * API availability
 * Identifiers of sessions
+
+## Trust Boundaries and Environments
+
+### Trust Boundary 1: Public Environment
+
+The point where untrusted external traffic, users, or data from a public network or open space cross into a system or internal environment with higher trust and privileges.
+
+For this case it separates the users and administratos account from the **Frontend**.
+
+Users access SecureTask through a public-facing web interface. The requests originates outside the application's trusted environment, so incoming data must be treated as untrusted and validated.
+
+### Trust Boundary 2: Application Environment
+
+Is the dividing point where data, identity, or execution privilege changes trust levels between components or zones.
+
+**SecureTask** separates the **Frontend** from the **Backend REST API** and represents the application's internal processing environment.
+
+The **Backend** is the one in charge of handling the authentication, session validation, application logic, and security events. The requests received from the **Frontend** must undergo server-side validation and authorization checks. The frontend is the one that cannot be trusted to enforce security controls.
+
+### Trust Boundary 3: Data Environment
+
+This environment is where data, identities, or execution contexts cross between components or zone with different trust levels or security requirements.
+
+The application **database** stores data and session-related information. Access is restricted to authorized backend operations, with appropiate authentication and access control. The users cannot access the **database** directly.
+
+### External Environment
+
+Also, **SecureTask** communicates with an external notification service, outside the application's trust boundaries.
+
+The information crossing this integration boundary requires additional and appropiate protection, authentication and validation.
