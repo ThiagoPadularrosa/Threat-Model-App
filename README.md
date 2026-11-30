@@ -5,26 +5,41 @@
 
 ## Application Overview
 
-**SecureTask** is a web app to administrate tasks and users. His **objective** is identify threats, evaluate risks, propose mitigations and define mechanisms of detection.
+**SecureTask** is a web app to manage tasks and users. His **objective** is to identify potential threats, evaluate associated risks, propose security mitigations and define detection mechanisms. This project aims to detect possible threats, impact, probability and know how to prevent or mitigate each one.
 
-## Scope Methodology
+## Scope and Methodology
 
 * **Methodology:** STRIDE
-* **In-Scope:** Client web app, Backend REST API, Sessions, and Database
-* **Out-Scope:** Notification Service
+* **Application:** SecureTask — a fictional task management web application.
+* **In-Scope:**
+  * Client-side web application.
+  * Backend REST API.
+  * Authentication and session management.
+  * Database and data storage.
+  * Security controls and interactions between these components.
+* **Out-of-Scope:**
+  * External Notification Service infrastructure and internal implementation.
+  * Third-party service security beyond SecureTask's integration boundary.
+  
+## Assumptions and Limitations
+
+* SecureTask is a fictional application created for educational purposes.
+* All users, accounts, resources, and security events are simulated.
+* The database contains fictional data.
+* This project is a theoretical threat modeling exercise, not a professional security audit or penetration test.
 
 ## Architecture & Data Flow
 
-![Data Flow Diagram](diagrams/SecureTask%20Threat%20Model.png)
-**See [docs/architecture.md](docs/architecture.md) for full component breakdowns and trust boundary definitions.**
+![SecureTask Data Flow Diagram](diagrams/SecureTask%20Threat%20Model.png)
+**See [Architecture Documentation](docs/architecture.md) for the full component breakdown and trust boundary definitions.**
 
 ## Top Identified Risks (summary)
 
 | ID | Threat Category | Component | Risk Summary | Mitigation |
 | :--- | :--- | :--- | :--- | :--- |
 | TM-001 | Spoofing | Administrator | Session token stolen<br />or credential phishing<br /> of an administrator<br /> account | Hardware MFA (FIDO2) &<br /> Privileged Access<br /> Workstations (PAWs) |
-| TM-002 | Information Disclosure | Invoice_id | User changes invoice<br />ID to read another<br />account's invoice | Object-level<br />authorization on every<br />lookup |
-| TM-003 | Denial Of Service | Backend REST API | Excessive requests<br />to the API | Rate limits and job<br />quotas |
+| TM-002 | Information Disclosure | Invoice Resource | User changes invoice<br />ID to read another<br />account's invoice | Object-level<br />authorization on every<br />lookup |
+| TM-003 | Denial of Service | Backend REST API | Excessive requests<br />to the API | Rate limits and job<br />quotas |
 
 **For the complete list of analyzed threats, see [docs/threat-model.md](docs/threat-model.md).**
 
