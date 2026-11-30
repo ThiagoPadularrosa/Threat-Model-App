@@ -841,7 +841,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Security Logger"
+                "text": "Security Log Store"
               },
               "topLine": {
                 "strokeWidth": 1.5,
@@ -940,7 +940,7 @@
             "id": "56098ee1-efd1-47a2-a8d0-53fda77fb708",
             "data": {
               "type": "tm.Store",
-              "name": "Security Logger",
+              "name": "Security Log Store",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1367,6 +1367,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 20,
             "ports": {
               "groups": {
                 "top": {
@@ -1450,7 +1451,6 @@
               ]
             },
             "id": "c4e73f10-bbc8-4a30-aa99-936ae1f8fd56",
-            "zIndex": 20,
             "data": {
               "type": "tm.Actor",
               "name": "Mock Notification Service",
