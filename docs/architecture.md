@@ -4,12 +4,12 @@
 
 ## Architecture
 
-- Frontend: Web Interface
-- Backend: API REST
-- Authentication: Sessions.
-- Admin Panel: Management of users.
-- Storage: Fictional database.
-- Logs: register of security events.
+* Frontend: Web Interface
+* Backend: API REST
+* Authentication: Sessions.
+* Admin Panel: Management of users.
+* Storage: Fictional database.
+* Logs: register of security events.
 
 ## Components And Assets
 
@@ -26,10 +26,10 @@
 
 **Assets that we want to protect:**
 
-- Credentials of the user
-- User data
-- Financial Data
-- Business/Intelectual Data
-- Server logic
-- API availability
-- Identifiers of sessions
+* Credentials of the user
+* User data
+* Financial Data
+* Business/Intelectual Data
+* Server logic
+* API availability
+* Identifiers of sessions
