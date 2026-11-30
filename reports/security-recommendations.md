@@ -4,7 +4,7 @@
 
 ## Risk Mitigation
 
-### Recommendation 1 — Protect privileged accounts
+### Recommendation 1 - Protect privileged accounts
 
 **Related risk:** Privileged Account Takeover (ATO)
 
