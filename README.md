@@ -26,7 +26,7 @@
 | TM-002 | Information Disclosure | Invoice_id | User changes invoice<br />ID to read another<br />account's invoice | Object-level<br />authorization on every<br />lookup |
 | TM-003 | Denial Of Service | Backend REST API | Excessive requests<br />to the API | Rate limits and job<br />quotas |
 
-**For the complete list of analyzed threats, see [docs/full-threat-matrix.md](docs/threat-model.md).**
+**For the complete list of analyzed threats, see [docs/threat-model.md](docs/threat-model.md).**
 
 ## Repository Structure
 
